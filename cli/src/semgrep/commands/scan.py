@@ -134,6 +134,23 @@ _scan_options: List[Callable] = [
         envvar=["SEMGREP_BASELINE_COMMIT", "SEMGREP_BASELINE_REF"],
     ),
     click.option(
+        "--baseline-results",
+        envvar="SEMGREP_BASELINE_RESULTS",
+        type=click.Path(
+            exists=True,
+            dir_okay=False,
+            readable=True,
+            path_type=Path,
+        ),
+        default=None,
+        help=(
+            "Authorized baseline result document used to conservatively "
+            "annotate findings with a SARIF baseline state. The baseline is "
+            "validated strictly and never relaxes matching; findings are not "
+            "removed. Offline only."
+        ),
+    ),
+    click.option(
         "--metrics",
         "metrics",
         type=METRICS_STATE_TYPE,
@@ -748,6 +765,7 @@ def scan(
     allow_untrusted_validators: bool,
     autofix: bool,
     baseline_commit: Optional[str],
+    baseline_results: Optional[Path],
     config: Optional[Tuple[str, ...]],
     debug: bool,
     dump_engine_path: bool,
@@ -964,9 +982,11 @@ def scan(
                     "engine.kind": engine_type.name.lower().replace("_", "."),
                     "engine.path": str(binary_path) if binary_path else None,
                     "engine.version": __VERSION__ if not engine_type.is_pro else None,
-                    "engine.requested": requested_engine.name.lower().replace("_", ".")
-                    if requested_engine
-                    else None,
+                    "engine.requested": (
+                        requested_engine.name.lower().replace("_", ".")
+                        if requested_engine
+                        else None
+                    ),
                     "engine.secrets.required": run_secrets_flag,
                 },
             )
@@ -1232,6 +1252,34 @@ def scan(
                     # Avoid double reporting (ideally: don't reraise)
                     mark_semgrep_error_as_reported(e)
                     raise e
+
+                if baseline_results is not None:
+                    from attrs import evolve
+                    from semgrep.result_matching.pipeline import apply_baseline_results
+                    from semgrep.structured_logging import log as _scan_log
+
+                    annotated_map, baseline_report = apply_baseline_results(
+                        matches_by_rule=filtered_matches_by_rule.kept,
+                        baseline_path=baseline_results,
+                        repo_root=Path.cwd(),
+                        current_scan_config={
+                            "configs": list(config or ()),
+                            "severity": severity,
+                        },
+                    )
+                    filtered_matches_by_rule = evolve(
+                        filtered_matches_by_rule, kept=annotated_map
+                    )
+                    _scan_log.bind(
+                        **{"scan.baseline.results": str(baseline_results)}
+                    ).info("applied conservative result baseline")
+                    _scan_log.info(
+                        "baseline result matching summary",
+                        **{
+                            f"baseline.match.{key}": value
+                            for key, value in baseline_report.counts.items()
+                        },
+                    )
 
                 output_handler.output(
                     filtered_matches_by_rule.kept,

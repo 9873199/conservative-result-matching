@@ -1,0 +1,11 @@
+Added an opt-in, offline conservative result matcher (`--baseline-results`)
+that annotates findings with SARIF baseline state. A finding is marked
+"unchanged" only when the rule semantics are identical and the matched code is
+linked through an explicit source mapping (or an in-place, same-file move with
+an equivalent snippet). Matching is strictly one-to-one: copied snippets,
+file splits/merges, duplicate fragments and ambiguous mappings are left as
+"new" or "needs-review" with a reviewable reason instead of being silently
+suppressed. Baseline documents are validated strictly (repository identity,
+format version, scan configuration, required fields and in-repo paths) and
+rejected rather than downgraded to loose matching. Original findings remain
+fully exported and default scan semantics are unchanged.
