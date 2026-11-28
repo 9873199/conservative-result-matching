@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\security-selected30-20261128-r1\\preparation\\12445\\environment-r1\\env\\Scripts\\python.exe",
+    "-B",
+    "D:\\hc\\userFeedback\\cache\\security-selected30-20261129-r1\\evaluation\\uid12445\\contract_matching.py",
+    "D:\\hc\\userFeedback\\cache\\security-selected30-20261129-r1\\evaluation\\uid12445\\replay-source"
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\security-selected30-20261129-r1\\evaluation\\uid12445",
+  "exit_code": 1,
+  "revision_reason": "Use actual matcher outputs for the same-line SARIF witness instead of constructing MatchResult decisions directly."
+}

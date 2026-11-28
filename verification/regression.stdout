@@ -1,0 +1,9 @@
+...........................................                              [100%]
+============================== warnings summary ===============================
+..\..\..\..\security-selected30-20261128-r1\preparation\12445\environment-r1\env\Lib\site-packages\_pytest\config\__init__.py:1636
+  D:\hc\userFeedback\cache\security-selected30-20261128-r1\preparation\12445\environment-r1\env\Lib\site-packages\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+43 passed, 1 warning in 6.87s

@@ -1,0 +1,14 @@
+[
+  {
+    "label": "regression",
+    "exit_code": 0,
+    "tests": 43,
+    "passed": 43,
+    "failures": [],
+    "errors": []
+  },
+  {
+    "label": "contract",
+    "exit_code": 1
+  }
+]

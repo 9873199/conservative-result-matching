@@ -1,0 +1,42 @@
+test_changed_rule_does_not_suppress (__main__.Contracts.test_changed_rule_does_not_suppress) ... ok
+test_cross_file_copy_without_mapping_is_new (__main__.Contracts.test_cross_file_copy_without_mapping_is_new) ... ok
+test_explicit_rename_is_unchanged (__main__.Contracts.test_explicit_rename_is_unchanged) ... ok
+test_missing_rule_data_is_rejected (__main__.Contracts.test_missing_rule_data_is_rejected) ... ok
+test_one_old_finding_cannot_consume_two_new (__main__.Contracts.test_one_old_finding_cannot_consume_two_new) ... ok
+test_other_repository_is_rejected (__main__.Contracts.test_other_repository_is_rejected) ... ok
+test_replaced_context_without_mapping_is_not_proven (__main__.Contracts.test_replaced_context_without_mapping_is_not_proven) ... FAIL
+test_sarif_preserves_separate_states_on_same_line (__main__.Contracts.test_sarif_preserves_separate_states_on_same_line) ... FAIL
+
+======================================================================
+FAIL: test_replaced_context_without_mapping_is_not_proven (__main__.Contracts.test_replaced_context_without_mapping_is_not_proven)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\hc\userFeedback\cache\security-selected30-20261129-r1\evaluation\uid12445\contract_matching.py", line 66, in test_replaced_context_without_mapping_is_not_proven
+    self.assertNotEqual(r.outcome,MatchOutcome.UNCHANGED,'same text in a different function has no proved source correspondence')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <MatchOutcome.UNCHANGED: 'unchanged'> == <MatchOutcome.UNCHANGED: 'unchanged'> : same text in a different function has no proved source correspondence
+
+======================================================================
+FAIL: test_sarif_preserves_separate_states_on_same_line (__main__.Contracts.test_sarif_preserves_separate_states_on_same_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\hc\userFeedback\cache\security-selected30-20261129-r1\evaluation\uid12445\contract_matching.py", line 81, in test_sarif_preserves_separate_states_on_same_line
+    self.assertEqual(states,['unchanged','new'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['unchanged', 'unchanged'] != ['unchanged', 'new']
+
+First differing element 1:
+'unchanged'
+'new'
+
+- ['unchanged', 'unchanged']
+?                - ----- ^
+
++ ['unchanged', 'new']
+?                  ^
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.013s
+
+FAILED (failures=2)

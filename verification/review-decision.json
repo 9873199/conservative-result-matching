@@ -1,0 +1,18 @@
+{
+  "score": 3,
+  "feedback": "同一条规则在一行里报两处问题时，匹配器明明分出了旧告警和新告警，导出的SARIF却把两条都标成unchanged。sarif_baseline.py定位时没有区分列位置，新增测试又把两条告警放在不同行，漏了这个场景。另外，同文件里换到另一个函数的相同片段，没有源映射也会被当成旧问题，仍有把新风险掩盖掉的可能。",
+  "regression_passed": 43,
+  "independent_passed": 6,
+  "independent_failed": 2,
+  "code_evidence": [
+    "cli/src/semgrep/result_matching/sarif_baseline.py::_match_index and _result_locator key omits columns and uses setdefault",
+    "cli/src/semgrep/result_matching/matcher.py::_same_file_candidates accepts same path plus snippet without source mapping or context comparison"
+  ],
+  "process_evidence": [
+    "test_sarif_baseline.py::test_unchanged_and_new_get_native_baseline_state uses lines 10 and 80; no same-line different-column witness",
+    "test_conservative_matcher.py::test_in_place_line_shift_same_file_is_unchanged expressly permits an unmapped shift without context proof"
+  ],
+  "failure_witness": "contract-observations-initial.json",
+  "source_unchanged": true,
+  "limits": "Full engine run not claimed; independent tests use library entry points and synthetic scan records."
+}

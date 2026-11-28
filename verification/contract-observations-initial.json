@@ -1,0 +1,33 @@
+{
+  "unmapped_replacement": {
+    "baseline_context": "def legacy(request):",
+    "current_context": "def unrelated_admin(input):",
+    "baseline_line": 10,
+    "current_line": 42,
+    "source_mappings": [],
+    "outcome": "unchanged",
+    "reasons": [
+      "unchanged: identical rule semantics and same file; in-place move confirmed by equivalent snippet modulo formatting"
+    ]
+  },
+  "same_line_sarif": {
+    "input_decisions": [
+      "unchanged",
+      "new"
+    ],
+    "input_snippets": [
+      "eval(input)",
+      "eval(other)"
+    ],
+    "columns": [
+      5,
+      25
+    ],
+    "output_states": [
+      "unchanged",
+      "unchanged"
+    ],
+    "result_count": 2,
+    "decisions_from_actual_matcher": true
+  }
+}
